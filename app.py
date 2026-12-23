@@ -55,24 +55,22 @@ def bantuan():
 def home_lama():
     return redirect(url_for("dashboard"))
 
-# 3. DYNAMIC ROUTE: /cek/<username> (dengan validasi min. 4 karakter)
 @app.route("/cek/<username>")
 def cek_username(username):
     u = username.lower()
-    link_beranda = f"<br><a href='{url_for('dashboard')}'>Kembali ke Beranda Untag Sport</a>"
+    valid = len(u) >= 4
+    tersedia = valid and u not in USERNAME_TERDAFTAR
+    return render_template("cek.html", username=u, valid=valid, tersedia=tersedia)
 
-    if len(u) < 4:
-        return f"<h3>Error: Username '{u}' minimal harus 4 karakter!</h3>{link_beranda}", 400
-    if u in USERNAME_TERDAFTAR:
-        return f"<h3>Maaf, username '{u}' sudah dipakai.</h3>{link_beranda}", 200
-    return f"<h3>Selamat! Username '{u}' masih tersedia.</h3>{link_beranda}", 200
-
+# 4. DYNAMIC ROUTE: /user/<username>
 # 4. DYNAMIC ROUTE: /user/<username>
 @app.route("/user/<username>")
 def profil_user(username):
     link_beranda = f"<br><a href='{url_for('dashboard')}'>Kembali ke Beranda Untag Sport</a>"
     status = "Member Terdaftar Untag Sport" if username.lower() in USERNAME_TERDAFTAR else "Pengunjung / Tamu"
     return f"<h1>Profil Pengguna: {username.title()}</h1><p>Status: {status}</p>{link_beranda}"
+
+
 
 # 5. DYNAMIC ROUTE DENGAN CONVERTER INT: /produk/<int:id> + abort(404)
 @app.route("/produk/<int:id>")

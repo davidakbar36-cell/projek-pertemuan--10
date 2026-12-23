@@ -1,136 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <meta name="description" content="">
-        <meta name="author" content="">
-        <title>Dashboard - SB Admin</title>
-        <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet">
-        <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
-        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-    </head>
-    <body class="sb-nav-fixed">
-        <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark" aria-label="Primary navigation">
-            <!-- Navbar Brand-->
-            <a class="navbar-brand ps-3" href="{{ url_for('dashboard') }}">Untag sport</a>
-            <!-- Sidebar Toggle-->
-            <button type="button" class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fas fa-bars" aria-hidden="true"></i></button>
-            <!-- Navbar Search-->
-            <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
-                <div class="input-group">
-                    <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
-                    <button class="btn btn-primary" id="btnNavbarSearch" type="submit"><i class="fas fa-search"></i></button>
-                </div>
-            </form>
-            <!-- Navbar-->
-            <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
-                <li class="nav-item dropdown">
-                    <button class="nav-link dropdown-toggle btn btn-link" id="navbarDropdown" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu"><i class="fas fa-user fa-fw" aria-hidden="true"></i></button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="#!">Settings</a></li>
-                        <li><a class="dropdown-item" href="#!">Activity Log</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="#!">Logout</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </nav>
-        <div id="layoutSidenav">
-            <div id="layoutSidenav_nav">
-                <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion" aria-label="Sidebar navigation">
-                    <div class="sb-sidenav-menu">
-                        <div class="nav">
-                            <div class="nav">
-    <div class="sb-sidenav-menu-heading">Utama</div>
-    <a class="nav-link active" href="{{ url_for('dashboard') }}">
-        <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
-        Dashboard
-    </a>
+{% extends "base.html" %}
 
-    <div class="sb-sidenav-menu-heading">Manajemen Toko</div>
-    <a class="nav-link" href="{{ url_for('produk') }}">
-        <div class="sb-nav-link-icon"><i class="fas fa-table"></i></div>
-        Data Produk
-    </a>
-    <a class="nav-link" href="{{ url_for('tambah') }}">
-        <div class="sb-nav-link-icon"><i class="fas fa-plus-circle"></i></div>
-        Tambah Produk
-    </a>
+{% block title %}Dashboard{% endblock %}
 
-    <div class="sb-sidenav-menu-heading">Lainnya</div>
-    <a class="nav-link" href="{{ url_for('profil') }}">
-        <div class="sb-nav-link-icon"><i class="fas fa-store"></i></div>
-        Profil Toko
-    </a>
-    <a class="nav-link" href="{{ url_for('bantuan') }}">
-        <div class="sb-nav-link-icon"><i class="fas fa-question-circle"></i></div>
-        Bantuan
-    </a>
-</div>
+{% block content %}
+<h1 class="mt-4">Dashboard</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item active">Dashboard</li>
+</ol>
 
-                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
-                                <div class="sb-nav-link-icon"><i class="fas fa-book-open"></i></div>
-                                Pages
-                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                            </a>
-                            <div class="collapse" id="collapsePages" aria-labelledby="headingTwo" data-bs-parent="#sidenavAccordion">
-                                <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionPages" aria-label="Pages navigation">
-                                    <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseAuth" aria-expanded="false" aria-controls="pagesCollapseAuth">
-                                        Authentication
-                                        <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                                    </a>
-                                    <div class="collapse" id="pagesCollapseAuth" data-bs-parent="#sidenavAccordionPages">
-                                        <nav class="sb-sidenav-menu-nested nav" aria-label="Authentication navigation">
-                                            <a class="nav-link" href="login.html">Login</a>
-                                            <a class="nav-link" href="register.html">Register</a>
-                                            <a class="nav-link" href="password.html">Forgot Password</a>
-                                        </nav>
-                                    </div>
-                                    <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseError" aria-expanded="false" aria-controls="pagesCollapseError">
-                                        Error
-                                        <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                                    </a>
-                                    <div class="collapse" id="pagesCollapseError" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
-                                        <nav class="sb-sidenav-menu-nested nav" aria-label="Error page navigation">
-                                            <a class="nav-link" href="401.html">401 Page</a>
-                                            <a class="nav-link" href="404.html">404 Page</a>
-                                            <a class="nav-link" href="500.html">500 Page</a>
-                                        </nav>
-                                    </div>
-                                </nav>
-                            </div>
-                            <div class="sb-sidenav-menu-heading">Addons</div>
-                            <a class="nav-link" href="charts.html">
-                                <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
-                                Charts
-                            </a>
-                            <a class="nav-link" href="tables.html">
-                                <div class="sb-nav-link-icon"><i class="fas fa-table"></i></div>
-                                Tables
-                            </a>
-                        </div>
-                    </div>
-                    <div class="sb-sidenav-footer">
-                        <div class="small">Logged in as:</div>
-                        Admin Untag Sport
-                    </div>
-                </nav>
-            </div>
-            <div id="layoutSidenav_content">
-                <main>
-                    <div class="container-fluid px-4">
-                        <h1 class="mt-4">Dashboard</h1>
-                        <ol class="breadcrumb mb-4">
-                            <li class="breadcrumb-item active">Dashboard</li>
-                        </ol>
-                        <div class="row">
+<!-- Stat Cards Ringkasan -->
+<div class="row">
     <div class="col-xl-3 col-md-6">
         <div class="card bg-primary text-white mb-4">
             <div class="card-body">
-                <div class="small text-white-50">Total Produk</div>
-                <div class="fs-4 fw-bold">48 Item</div>
+                <div class="small">Total Produk</div>
+                <div class="fs-4 fw-bold">{{ total_produk }} Item</div>
             </div>
             <div class="card-footer d-flex align-items-center justify-content-between">
                 <a class="small text-white stretched-link" href="{{ url_for('produk') }}">Lihat Katalog</a>
@@ -141,7 +25,7 @@
     <div class="col-xl-3 col-md-6">
         <div class="card bg-warning text-white mb-4">
             <div class="card-body">
-                <div class="small text-white-50">Pesanan Pending</div>
+                <div class="small">Pesanan Pending</div>
                 <div class="fs-4 fw-bold">7 Pesanan</div>
             </div>
             <div class="card-footer d-flex align-items-center justify-content-between">
@@ -153,7 +37,7 @@
     <div class="col-xl-3 col-md-6">
         <div class="card bg-success text-white mb-4">
             <div class="card-body">
-                <div class="small text-white-50">Pendapatan Bulan Ini</div>
+                <div class="small">Pendapatan Bulan Ini</div>
                 <div class="fs-4 fw-bold">Rp 18.500.000</div>
             </div>
             <div class="card-footer d-flex align-items-center justify-content-between">
@@ -165,8 +49,8 @@
     <div class="col-xl-3 col-md-6">
         <div class="card bg-danger text-white mb-4">
             <div class="card-body">
-                <div class="small text-white-50">Stok Menipis</div>
-                <div class="fs-4 fw-bold">3 Produk</div>
+                <div class="small">Stok Menipis</div>
+                <div class="fs-4 fw-bold">{{ stok_menipis }} Produk</div>
             </div>
             <div class="card-footer d-flex align-items-center justify-content-between">
                 <a class="small text-white stretched-link" href="{{ url_for('tambah') }}">Tambah Stok</a>
@@ -176,142 +60,44 @@
     </div>
 </div>
 
-                            <div class="col-xl-3 col-md-6">
-                                <div class="card bg-warning text-white mb-4">
-                                    <div class="card-body">Warning Card</div>
-                                    <div class="card-footer d-flex align-items-center justify-content-between">
-                                        <a class="small text-white stretched-link" href="#">View Details</a>
-                                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6">
-                                <div class="card bg-success text-white mb-4">
-                                    <div class="card-body">Success Card</div>
-                                    <div class="card-footer d-flex align-items-center justify-content-between">
-                                        <a class="small text-white stretched-link" href="#">View Details</a>
-                                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6">
-                                <div class="card bg-danger text-white mb-4">
-                                    <div class="card-body">Danger Card</div>
-                                    <div class="card-footer d-flex align-items-center justify-content-between">
-                                        <a class="small text-white stretched-link" href="#">View Details</a>
-                                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-xl-6">
-                                <div class="card mb-4">
-                                    <div class="card-header">
-                                        <i class="fas fa-chart-area me-1"></i>
-                                        Area Chart Example
-                                    </div>
-                                    <div class="card-body"><canvas id="myAreaChart" width="100%" height="40"></canvas></div>
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <div class="card mb-4">
-                                    <div class="card-header">
-                                        <i class="fas fa-chart-bar me-1"></i>
-                                        Bar Chart Example
-                                    </div>
-                                    <div class="card-body"><canvas id="myBarChart" width="100%" height="40"></canvas></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card mb-4">
-                            <div class="card-header">
-                                <i class="fas fa-table me-1"></i>
-                                Daftar Produk Untag Sport
-                            </div>
-                            <div class="card-body">
-                                <table id="datatablesSimple">
-    <thead>
-        <tr>
-            <th>Kode</th>
-            <th>Nama Produk</th>
-            <th>Kategori</th>
-            <th>Stok</th>
-            <th>Harga</th>
-            <th>Status</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>PRD-01</td>
-            <td>Sepatu Lari Carbon X</td>
-            <td>Running</td>
-            <td>15</td>
-            <td>Rp 1.250.000</td>
-            <td><span class="badge bg-success">Tersedia</span></td>
-        </tr>
-        <tr>
-            <td>PRD-02</td>
-            <td>Jersey Dry-Fit Untag</td>
-            <td>Apparel</td>
-            <td>32</td>
-            <td>Rp 175.000</td>
-            <td><span class="badge bg-success">Tersedia</span></td>
-        </tr>
-        <tr>
-            <td>PRD-03</td>
-            <td>Raket Badminton Pro Series</td>
-            <td>Badminton</td>
-            <td>4</td>
-            <td>Rp 650.000</td>
-            <td><span class="badge bg-danger">Menipis</span></td>
-        </tr>
-        <tr>
-            <td>PRD-04</td>
-            <td>Bola Futsal Size 4</td>
-            <td>Futsal</td>
-            <td>18</td>
-            <td>Rp 220.000</td>
-            <td><span class="badge bg-success">Tersedia</span></td>
-        </tr>
-        <tr>
-            <td>PRD-05</td>
-            <td>Matras Yoga Anti-Slip</td>
-            <td>Fitness</td>
-            <td>3</td>
-            <td>Rp 195.000</td>
-            <td><span class="badge bg-danger">Menipis</span></td>
-        </tr>
-        <tr>
-            <td>PRD-06</td>
-            <td>Botol Minum Olahraga 750ml</td>
-            <td>Aksesoris</td>
-            <td>40</td>
-            <td>Rp 85.000</td>
-            <td><span class="badge bg-success">Tersedia</span></td>
-        </tr>
-    </tbody>
-</table>
-                <footer class="py-4 bg-light mt-auto">
-                    <div class="container-fluid px-4">
-                        <div class="d-flex align-items-center justify-content-between small">
-                            <div class="text-muted">Copyright &copy; Your Website 2023</div>
-                            <div>
-                                <a href="#">Privacy Policy</a>
-                                &middot;
-                                <a href="#">Terms &amp; Conditions</a>
-                            </div>
-                        </div>
-                    </div>
-                </footer>
-            </div>
-        </div>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-        <script src="js/scripts.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
-        <script src="{{ url_for('static', filename='js/datatables-simple-demo.js') }}"></script>
-        <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+<!-- Tabel Ringkasan Produk Terbaru -->
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-table me-1"></i>
+        Produk Terbaru Untag Sport
+    </div>
+    <div class="card-body">
+        <table id="datatablesSimple">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Kode</th>
+                    <th>Nama Produk</th>
+                    <th>Kategori</th>
+                    <th>Stok</th>
+                    <th>Harga</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in produk_list %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ p.kode }}</td>
+                    <td><a href="{{ url_for('detail_produk', id=p.id) }}">{{ p.nama | title }}</a></td>
+                    <td>{{ p.kategori }}</td>
+                    <td>{{ p.stok }}</td>
+                    <td>Rp {{ "{:,.0f}".format(p.harga).replace(",", ".") }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center">Belum ada produk.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
 
-    </body>
-</html>
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='js/datatables-simple-demo.js') }}"></script>
+{% endblock %}
